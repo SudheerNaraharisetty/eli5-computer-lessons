@@ -161,7 +161,20 @@
         'The cure is a famous checklist, the twelve-factor app. Its heart is simple. Take everything that differs between places out of the code. Give it a name, and let each place hand it in at the start. List the tools you need. And just print what happens.',
         'Now the same code runs on her laptop, on a test machine, and in the real shop. Only a small settings card changes. 3 copies for Christmas? Copy, set, start.',
         'That is the twelve-factor app. Code that runs anywhere, with nobody editing it.'
-      ]
+      ],
+      langs: {
+        te: {
+          name: 'తెలుగు', src: 'videos/l48-twelve-factor.te.mp4', length: '1 min 14 s',
+          script: [
+            "మాయ వెబ్‌సైట్ చాలా ఏళ్లుగా తన షాప్‌లోని ఒక పాత కంప్యూటర్ మీద నడుస్తోంది. చక్కగా పని చేస్తోంది.",
+            "తర్వాత తను డేటా సెంటర్‌లో ఒక కొత్త కంప్యూటర్ అద్దెకు తీసుకుని, కోడ్‌ని అక్కడికి కాపీ చేసింది. అది కుప్పకూలింది.",
+            "ఎందుకు? కోడ్ ఆ పాత మెషీన్‌లో వేళ్లు పాతుకుపోయింది. డేటాబేస్ అడ్రస్ లోకల్‌హోస్ట్ అని ఉంది, అంటే ఈ కంప్యూటరే. పేమెంట్ కీ ఫైల్‌లోనే టైప్ చేసి ఉంది. తను చేత్తో ఇన్‌స్టాల్ చేసిన ఒక టూల్ ఇక్కడ లేదు. లాగ్ కూడా అక్కడ మాత్రమే ఉన్న ఫోల్డర్‌లోకి వెళ్తుంది.",
+            "దీనికి మందు ఒక ప్రసిద్ధ చెక్‌లిస్ట్, ట్వెల్వ్ ఫ్యాక్టర్ యాప్. దాని సారం సులభం. చోటుని బట్టి మారే ప్రతిదాన్నీ కోడ్ నుంచి బయటికి తీయండి. దానికి ఒక పేరు పెట్టండి, ప్రతి చోటూ దాన్ని మొదట్లోనే అందించేలా చేయండి. కావలసిన టూల్స్ జాబితా రాయండి. జరిగేదాన్ని ఊరికే ప్రింట్ చేయండి.",
+            "ఇప్పుడు అదే కోడ్ తన ల్యాప్‌టాప్‌లో, టెస్ట్ మెషీన్‌లో, అసలు షాప్‌లో నడుస్తుంది. ఒక చిన్న సెట్టింగ్స్ కార్డ్ మాత్రమే మారుతుంది. క్రిస్మస్‌కి మూడు కాపీలు కావాలా? కాపీ, సెట్, స్టార్ట్.",
+            "అదే ట్వెల్వ్ ఫ్యాక్టర్ యాప్. ఎవరూ ఎడిట్ చేయకుండానే, ఎక్కడైనా నడిచే కోడ్."
+          ]
+        }
+      }
     },
     parts: [
       {

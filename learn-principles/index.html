@@ -225,6 +225,12 @@ svg text,.term,.term *,code,.fillcode,.fillcode *,.opt,.chipd,.tin,.tin *,.oi,.o
 [hidden]{display:none!important}
 .fillcode{white-space:pre-wrap}
 .qpic{margin:0 0 14px}.qpic .term{margin-top:0}
+.langsw{display:inline-flex;margin-left:auto;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+#vlen{margin-left:12px}.sec:has(.langsw){align-items:center}
+.langsw button{border:0;background:none;padding:5px 14px;font:800 13px/1.4 "Manrope",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.langsw button+button{border-left:2px solid var(--ink)}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.langsw button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .vid{padding:0;overflow:hidden;background:var(--night)}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:var(--night)}
 .vid details{background:#fff;border-top:2px solid var(--ink);margin:0;padding:14px 20px}

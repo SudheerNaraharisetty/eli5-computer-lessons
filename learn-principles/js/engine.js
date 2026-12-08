@@ -32,7 +32,7 @@
   /* ---------- progress ---------- */
   const KEY = 'learn-principles-v1';
   let S = { done: {}, q: {} };
-  try { const raw = JSON.parse(localStorage.getItem(KEY) || '{}'); S.done = raw.done || {}; S.q = raw.q || {}; } catch (e) { }
+  try { const raw = JSON.parse(localStorage.getItem(KEY) || '{}'); S.done = raw.done || {}; S.q = raw.q || {}; S.lang = raw.lang || 'en'; } catch (e) { }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 
   /* ---------- picture helpers (used by lesson files) ---------- */
@@ -321,13 +321,23 @@
     requestAnimationFrame(() => document.querySelectorAll('.stat .bar i[data-w]').forEach(i => i.style.width = i.dataset.w + '%'));
   }
 
+  /* The video in the saved narration language, or English when this lesson has no such cut. */
+  function vidLang(v) {
+    const alt = v.langs && v.langs[S.lang];
+    return alt ? Object.assign({ lang: S.lang }, v, alt) : Object.assign({ lang: 'en' }, v);
+  }
+
   function renderLesson(l) {
     const n = lessonNo(l), mod = COURSE.modules[l.module];
     const prev = ordered.slice(0, n - 1).reverse().find(x => built(x.id)), next = ordered.slice(n).find(x => built(x.id));
     const upcoming = ordered[n];
     let html = `<section class="hero rv"><div><div class="kicker"><span class="tag accent">Module ${l.module} · ${esc(mod.name)}</span>${labelTag(l.label)}<span class="tag">Lesson ${n} of ${ordered.length}</span>${l.minutes ? `<span class="tag">${l.minutes} min</span>` : ''}</div><h1>${esc(l.title)}</h1><p>${l.summary}</p></div>
       <div class="avatars"><span class="orb" style="background:${isDone(l) ? 'var(--ok)' : 'var(--accent)'}">${n}<span class="badge">${isDone(l) ? 'done' : 'lesson'}</span></span></div></section>`;
-    if (l.video) html += `<div class="sec"><h3>Watch first</h3><span class="tag">${esc(l.video.length || 'about 1 min')}</span></div><div class="card vid rv d1"><video controls preload="metadata" playsinline${l.video.poster ? ` poster="${esc(l.video.poster)}"` : ''} src="${esc(l.video.src)}"></video>${l.video.script ? `<details><summary>Read the narration</summary>${l.video.script.map(t => `<p>${t}</p>`).join('')}</details>` : ''}</div>`;
+    if (l.video) {
+      const v = vidLang(l.video);
+      const langs = l.video.langs ? [['en', 'English']].concat(Object.keys(l.video.langs).map(k => [k, l.video.langs[k].name])) : [];
+      html += `<div class="sec"><h3>Watch first</h3><span class="tag" id="vlen">${esc(v.length || 'about 1 min')}</span>${langs.length ? `<span class="langsw" id="langsw" role="group" aria-label="Narration language">${langs.map(([k, name]) => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k === v.lang}">${esc(name)}</button>`).join('')}</span>` : ''}</div><div class="card vid rv d1"><video id="lvid" controls preload="metadata" playsinline${l.video.poster ? ` poster="${esc(l.video.poster)}"` : ''} src="${esc(v.src)}"></video>${v.script ? `<details><summary>Read the narration</summary><div id="vscript" lang="${v.lang}">${v.script.map(t => `<p>${t}</p>`).join('')}</div></details>` : ''}</div>`;
+    }
     l.parts.forEach((p, i) => {
       html += `<section class="part${i % 2 ? ' flip' : ''}"><div class="pic">${p.pic || ''}</div><div class="say"><span class="tag ink">${esc(p.label || 'Picture ' + (i + 1))}</span><h2>${p.h}</h2>${p.text.map ? p.text.map(t => `<p>${t}</p>`).join('') : `<p>${p.text}</p>`}${p.tip ? `<div class="note ok"><span class="lbl">Tip.</span>${p.tip}</div>` : ''}${p.warn ? `<div class="note warn"><span class="lbl">Careful.</span>${p.warn}</div>` : ''}</div></section>`;
     });
@@ -336,6 +346,21 @@
     html += `<div id="finish"></div>`;
     html += `<div class="lnav">${prev ? `<a class="btn" href="#${prev.id}">← Lesson ${lessonNo(prev)}: ${esc(prev.title)}</a>` : `<a class="btn" href="#home">← Course map</a>`}${next ? `<a class="btn primary" href="#${next.id}">Lesson ${lessonNo(next)}: ${esc(next.title)} →</a>` : upcoming ? `<span class="tag">Up next, not written yet: ${esc(upcoming.title)}</span>` : ''}</div>`;
     app().innerHTML = html;
+    const sw = document.getElementById('langsw');
+    if (sw) sw.addEventListener('click', e => {
+      const b = e.target.closest('[data-lang]');
+      if (!b || b.dataset.lang === S.lang) return;
+      S.lang = b.dataset.lang; save();
+      const v = vidLang(l.video), vid = document.getElementById('lvid');
+      // Keep the viewer's place: the two cuts differ slightly in length, so carry the fraction across.
+      const frac = vid.duration ? vid.currentTime / vid.duration : 0, playing = !vid.paused;
+      vid.src = v.src;
+      vid.addEventListener('loadedmetadata', () => { if (frac) vid.currentTime = frac * vid.duration; if (playing) vid.play(); }, { once: true });
+      sw.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === v.lang));
+      document.getElementById('vlen').textContent = v.length || 'about 1 min';
+      const sc = document.getElementById('vscript');
+      if (sc) { sc.lang = v.lang; sc.innerHTML = v.script.map(t => `<p>${t}</p>`).join(''); }
+    });
     const wrap = document.getElementById('qwrap');
     qs.forEach((q, i) => {
       const key = l.id + '-' + i;
